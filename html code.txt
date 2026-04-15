@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>University Course Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Link External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>University Course Portal</h1>
+  <p>Explore Courses & Academic Programs</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#">Departments</a>
+  <a href="#">Courses</a>
+  <a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search courses..." onkeyup="filterCourses()">
+  </div>
+
+  <div class="courses" id="courseList">
+
+    <div class="course-card" onclick="showDetails('Computer Science', 'Introduction to Programming', 'Learn basics of coding using Python.', 'Dr. Sharma')">
+      <div class="course-title">Introduction to Programming</div>
+      <div class="course-dept">Computer Science</div>
+      <p>Beginner level programming course.</p>
+    </div>
+
+    <div class="course-card" onclick="showDetails('Business', 'Marketing Principles', 'Fundamentals of marketing and strategy.', 'Prof. Mehta')">
+      <div class="course-title">Marketing Principles</div>
+      <div class="course-dept">Business</div>
+      <p>Core concepts of marketing.</p>
+    </div>
+
+    <div class="course-card" onclick="showDetails('Engineering', 'Thermodynamics', 'Study of heat and energy systems.', 'Dr. Verma')">
+      <div class="course-title">Thermodynamics</div>
+      <div class="course-dept">Engineering</div>
+      <p>Energy systems and laws.</p>
+    </div>
+
+    <div class="course-card" onclick="showDetails('Mathematics', 'Linear Algebra', 'Vectors, matrices, and transformations.', 'Dr. Gupta')">
+      <div class="course-title">Linear Algebra</div>
+      <div class="course-dept">Mathematics</div>
+      <p>Core math for science students.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <p><strong>Department:</strong> <span id="modalDept"></span></p>
+    <p><strong>Instructor:</strong> <span id="modalInstructor"></span></p>
+    <p id="modalDesc"></p>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2026 University Portal</p>
+</footer>
+
+<script>
+  function showDetails(dept, title, desc, instructor) {
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalDept").innerText = dept;
+    document.getElementById("modalInstructor").innerText = instructor;
+    document.getElementById("modalDesc").innerText = desc;
+  }
+
+  function closeModal() {
+    document.getElementById("modal").style.display = "none";
+  }
+
+  function filterCourses() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.getElementsByClassName("course-card");
+
+ 
+    }
+  }
+</script>
+
+</body>
+</html>
